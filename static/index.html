@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pixdrop</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>pixdrop</h1>
+            <p class="subtitle">Local file sharing • No compression</p>
+        </header>
+
+        <!-- Connection Info -->
+        <div class="connection-info">
+            <div class="qr-section">
+                <img id="qr" src="/qr" alt="Scan to connect">
+                <p class="qr-hint">Scan to connect</p>
+            </div>
+            <div class="url-section">
+                <p class="url-label">Or open this link:</p>
+                <code id="url" class="url"></code>
+                <button id="copy-btn" class="btn-small">Copy</button>
+            </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="upload-area" id="upload-area">
+            <div class="upload-hint">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Drop files here or click to upload</p>
+                <p class="upload-limit">Max 30GB per file</p>
+            </div>
+            <input type="file" id="file-input" multiple hidden>
+        </div>
+
+        <!-- File List -->
+        <div class="file-list-container">
+            <h2>Shared Files</h2>
+            <div id="file-list" class="file-list">
+                <div class="empty-state">No files yet</div>
+            </div>
+        </div>
+
+        <!-- Upload Progress -->
+        <div id="upload-progress" class="upload-progress hidden">
+            <div class="progress-bubbles"></div>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog -->
+    <div id="confirm-dialog" class="modal hidden">
+        <div class="modal-content">
+            <h3>File exists</h3>
+            <p id="confirm-message"></p>
+            <div class="modal-buttons">
+                <button id="confirm-yes" class="btn-primary">Replace</button>
+                <button id="confirm-no" class="btn-secondary">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

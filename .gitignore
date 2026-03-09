@@ -1,0 +1,21 @@
+# Binaries
+pixdrop
+*.exe
+
+# Uploads
+uploads/
+
+# Go
+vendor/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
